@@ -1,14 +1,5 @@
 import { createFileRoute, Link, Outlet, redirect } from "@tanstack/react-router";
-import {
-  LayoutDashboard,
-  PiggyBank,
-  ReceiptText,
-  ShieldCheck,
-  Tags,
-  UserRound,
-  Users,
-  Wallet,
-} from "lucide-react";
+import { LayoutDashboard } from "lucide-react";
 
 import { Brand } from "@/components/app/ui";
 import { meQuery } from "@/lib/data";
@@ -22,19 +13,7 @@ export const Route = createFileRoute("/_authenticated")({
   component: AppLayout,
 });
 
-const CLIENT_NAV = [
-  { to: "/dashboard", label: "Dasbor", icon: LayoutDashboard },
-  { to: "/transaksi", label: "Transaksi", icon: ReceiptText },
-  { to: "/anggaran", label: "Anggaran", icon: Wallet },
-  { to: "/tabungan", label: "Tabungan", icon: PiggyBank },
-  { to: "/profil", label: "Profil", icon: UserRound },
-] as const;
-
-const ADMIN_NAV = [
-  { to: "/admin", label: "Ringkasan", icon: ShieldCheck },
-  { to: "/admin/pengguna", label: "Pengguna", icon: Users },
-  { to: "/admin/kategori", label: "Kategori", icon: Tags },
-] as const;
+const CLIENT_NAV = [{ to: "/dashboard", label: "Dasbor", icon: LayoutDashboard }] as const;
 
 const sideLink =
   "flex items-center gap-3 rounded-2xl px-4 py-2.5 text-sm font-medium text-sidebar-foreground/80 transition-colors hover:bg-sidebar-accent hover:text-sidebar-accent-foreground";
@@ -59,24 +38,6 @@ function AppLayout() {
             </Link>
           ))}
         </nav>
-        {me.isAdmin && (
-          <nav aria-label="Menu admin" className="flex flex-col gap-1">
-            <p className="px-4 pb-1 text-xs font-semibold tracking-wider text-sidebar-foreground/60 uppercase">
-              Admin
-            </p>
-            {ADMIN_NAV.map((item) => (
-              <Link
-                key={item.to}
-                to={item.to}
-                className={sideLink}
-                activeProps={{ className: sideActive }}
-                activeOptions={{ exact: item.to === "/admin" }}
-              >
-                <item.icon className="size-4" /> {item.label}
-              </Link>
-            ))}
-          </nav>
-        )}
         <div className="mt-auto rounded-2xl bg-sidebar-accent p-4 text-sm">
           <p className="truncate font-semibold text-sidebar-accent-foreground">{me.displayName}</p>
           <p className="mt-0.5 text-xs text-sidebar-foreground/70">
@@ -106,18 +67,6 @@ function AppLayout() {
             <item.icon className="size-5" /> {item.label}
           </Link>
         ))}
-        {me.isAdmin &&
-          ADMIN_NAV.map((item) => (
-            <Link
-              key={item.to}
-              to={item.to}
-              className={tabLink}
-              activeProps={{ className: tabActive }}
-              activeOptions={{ exact: item.to === "/admin" }}
-            >
-              <item.icon className="size-5" /> {item.to === "/admin" ? "Admin" : item.label}
-            </Link>
-          ))}
       </nav>
     </div>
   );

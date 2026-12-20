@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowDownRight, ArrowUpRight, Plus } from "lucide-react";
+import { createFileRoute } from "@tanstack/react-router";
+import { ArrowDownRight, ArrowUpRight } from "lucide-react";
 import {
   Bar,
   BarChart,
@@ -78,14 +78,7 @@ function Dashboard() {
       <PageHeader
         title={`Halo, ${me.displayName}`}
         description={`Ringkasan keuangan Anda untuk ${monthLabel(month)}.`}
-      >
-        <Link
-          to="/transaksi"
-          className="inline-flex h-10 items-center gap-2 rounded-full bg-primary px-5 text-sm font-medium text-primary-foreground hover:bg-primary/90"
-        >
-          <Plus className="size-4" /> Catat transaksi
-        </Link>
-      </PageHeader>
+      />
 
       <div className="grid gap-4 md:grid-cols-3">
         <div className="rounded-3xl bg-brand-gradient p-6 text-primary-foreground shadow-soft">
@@ -176,9 +169,6 @@ function Dashboard() {
       <Panel className="mt-4">
         <div className="flex items-center justify-between gap-3">
           <h2 className="text-lg font-semibold">Transaksi terbaru</h2>
-          <Link to="/transaksi" className="text-sm font-medium text-primary underline-offset-4 hover:underline">
-            Lihat semua
-          </Link>
         </div>
         <div className="mt-3">
           <QueryState
